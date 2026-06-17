@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>વારુડી એન્ટરપ્રાઇઝ - પ્રીમિયમ ઓનલાઇન પોર્ટલ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #ff9f43;
+            --whatsapp: #25d366;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 10px 30px rgba(30, 60, 114, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: -30px auto 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin: 40px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .current-forms-box {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-left: 6px solid var(--accent);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .current-forms-box p {
+            font-size: 1.1rem;
+            color: #d35400;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .current-forms-box ul {
+            list-style: none;
+        }
+
+        .current-forms-box li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .current-forms-box li i {
+            color: var(--accent);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: var(--secondary);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(42, 82, 152, 0.1);
+            color: var(--secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: var(--dark);
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: auto;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .price span {
+            font-size: 0.9rem;
+            color: #888;
+            font-weight: 400;
+            display: block;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            transform: scale(1.03);
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, #ffffff, #f1f5f9);
+            border-radius: 24px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.8);
+            margin-top: 20px;
+        }
+
+        .contact-box h3 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: inline-block;
+            text-align: left;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        .contact-info p {
+            font-size: 1.15rem;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-info p i {
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.2rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>વારુડી એન્ટરપ્રાઇઝ</h1>
+        <p><i class="fa-solid fa-print"></i> ઝેરોક્ષ, pr પ્રિન્ટ અને તમામ પ્રકારના ઓનલાઇન ફોર્મ ભરી આપવામાં આવશે</p>
+    </header>
+
+    <div class="container">
+        
+        <h2 class="section-title"><i class="fa-solid fa-bullhorn"></i> હાલમાં ચાલતા ફોર્મની વિગતો</h2>
+        <div class="current-forms-box">
+            <p><i class="fa-solid fa-fire"></i> લેટેસ્ટ અપડેટ્સ (અહીં નવી માહિતી રોજ બદલી શકાય):</p>
+            <ul>
+                <li><i class="fa-solid fa-circle-check"></i> <strong>ટેટ (TET) પરીક્ષાના ફોર્મ</strong> ભરાવાના ચાલુ છે. (છેલ્લી તારીખ: ૩0 જૂન)</li>
+                <li><i class="fa-solid fa-circle-check"></i> <strong>તલાટી ભરતી ડોક્યુમેન્ટ વેરિફિકેશન</strong> ના ફોર્મ ચાલુ છે.</li>
+                <li><i class="fa-solid fa-circle-check"></i> <strong>આવકના દાખલા</strong> માટે નવી અરજીઓ શરૂ છે.</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title"><i class="fa-solid fa-laptop-file"></i> અમારી ઓનલાઇન ફોર્મ સેવાઓ</h2>
+        
+        <div class="grid">
+            
+            <div class="card">
+                <div>
+                    <div class="card-icon"><i class="fa-solid fa-id-card"></i></div>
+                    <h3>આધાર કાર્ડ અપડેટ</h3>
+                    <p>સરનામું, નામ, જન્મતારીખ કે મોબાઈલ નંબર સુધારો કરી આપવામાં આવશે.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="price"><span>ઓનલાઇન ફી</span>₹૧૦0</div>
+                    <a href="#" class="btn" onclick="sendNotification('આધાર કાર્ડ અપડેટ')"><i class="fa-brands fa-whatsapp"></i> Apply</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                    <h3>આવકનો દાખલો</h3>
+                    <p>ડિજિટલ ગુજરાત પોર્ટલ દ્વારા નવો આવકનો પ્રમાણપત્ર દાખલો કઢાવી આપવામાં આવશે.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="price"><span>ઓનલાઇન ફી</span>₹૧૦0</div>
+                    <a href="#" class="btn" onclick="sendNotification('આવકનો દાખલો')"><i class="fa-brands fa-whatsapp"></i> Apply</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h3>આયુષ્માન ભારત કાર્ડ</h3>
+                    <p>સરકાર માન્ય ₹૫ લાખ સુધીની મફત સારવાર આપતું પીએમજેએવાય (PM-JAY) કાર્ડ.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="price"><span>ઓનલાઇન ફી</span>₹૧૦0</div>
+                    <a href="#" class="btn" onclick="sendNotification('આયુષ્માન ભારત કાર્ડ')"><i class="fa-brands fa-whatsapp"></i> Apply</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <h3>સરકારી નોકરીના ફોર્મ</h3>
+                    <p>OJAS, GPSC અથવા અન્ય કોઈપણ નવી સરકારી ભરતીના ઓનલાઇન ફોર્મ ચોકસાઈપૂર્વક ભરી અપાશે.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="price"><span>ઓનલાઇન ફી</span>₹૧૦0</div>
+                    <a href="#" class="btn" onclick="sendNotification('સરકારી નોકરીના ફોર્મ')"><i class="fa-brands fa-whatsapp"></i> Apply</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+                    <h3>ચૂંટણી કાર્ડ (Voter ID)</h3>
+                    <p>નવું ચૂંટણી કાર્ડ એપ્લાય કરવું, નામ ટ્રાન્સફર કરવું અથવા સુધારો કરવા માટે.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="price"><span>ઓનલાઇન ફી</span>₹૧૦0</div>
+                    <a href="#" class="btn" onclick="sendNotification('ચૂંટણી કાર્ડ')"><i class="fa-brands fa-whatsapp"></i> Apply</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+                    <h3>રેશનિંગ કાર્ડ સેવાઓ</h3>
+                    <p>રેશનકાર્ડમાં નવું નામ ઉમેરવું, કમી કરવું અથવા નવું ડિજિટલ કાર્ડ મેળવવા માટે.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="price"><span>ઓનલાઇન ફી</span>₹૧૦0</div>
+                    <a href="#" class="btn" onclick="sendNotification('રેશનિંગ કાર્ડ સેવાઓ')"><i class="fa-brands fa-whatsapp"></i> Apply</a>
+                </div>
+            </div>
+
+        </div>
+
+        <h2 class="section-title"><i class="fa-solid fa-address-book"></i> પ્રોપ્રાઇટર સંપર્ક વિગત</h2>
+        <div class="contact-box">
+            <h3>વારુડી એન્ટરપ્રાઇઝ</h3>
+            <div class="contact-info">
+                <p><i class="fa-solid fa-user"></i> <strong>નામ:</strong> જાડેજા વિશ્વરાજસિંહ ફગાસ</p>
+                <p><i class="fa-solid fa-phone-volume"></i> <strong>કોન્ટેક્ટ નંબર:</strong> +91 9016541994</p>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.95rem; color: #666;">કોઈપણ પૂછપરછ માટે ઉપર આપેલા નંબર પર કૉલ કરો અથવા ફોર્મ ભરવા માટે ડાયરેક્ટ 'Apply' પર ક્લિક કરો.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 વારુડી એન્ટરપ્રાઇઝ. તમામ હક અનામત છે.</p>
+    </footer>
+
+    <script>
+        function sendNotification(formName) {
+            var myPhoneNumber = "919016541994"; 
+            var message = "નમસ્તે વારુડી એન્ટરપ્રાઇઝ,\n\nમને આ ફોર્મ ભરાવવું છે: *" + formName + "*\nફી: *₹૧૦૦*\n\nકૃપા કરીને આગળની પ્રોસેસ માટે મારો સંપર્ક કરો.";
+            var whatsappUrl = "https://api.whatsapp.com/send?phone=" + myPhoneNumber + "&text=" + encodeURIComponent(message);
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
